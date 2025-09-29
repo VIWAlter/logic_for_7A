@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Логика. 7 класс</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🧠 Логика в информатике</h1>
+            <p class="subtitle">Вся теория</p>
+        </header>
+
+        <main class="main-content">
+            <section class="card" id="statements">
+                <h2>1. Высказывание — это кирпичик логики</h2>
+                <div class="content">
+                    <p><strong>Простое правило:</strong> Высказывание — это любое предложение, про которое можно <strong>точно и однозначно</strong> сказать, правда это или ложь.</p>
+                    
+                    <div class="examples">
+                        <div class="example true">
+                            <span class="icon">✅</span>
+                            <span>"Сейчас идет дождь" - это высказывание</span>
+                        </div>
+                        <div class="example true">
+                            <span class="icon">✅</span>
+                            <span>"Волк — это травоядное животное" - высказывание (ложное)</span>
+                        </div>
+                        <div class="example false">
+                            <span class="icon">❌</span>
+                            <span>"Кто сегодня дежурный?" - это не высказывание</span>
+                        </div>
+                        <div class="example false">
+                            <span class="icon">❌</span>
+                            <span>"Давай поиграем!" - это не высказывание</span>
+                        </div>
+                    </div>
+                    
+                    <div class="note">
+                        <strong>Запомни:</strong> Высказывание — это утверждение с четким ответом «ДА» или «НЕТ». В информатике «ДА» = <strong>1</strong> (истина), «НЕТ» = <strong>0</strong> (ложь).
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="not-operation">
+                <h2>2. Операция «НЕ» (Отрицание)</h2>
+                <div class="content">
+                    <div class="analogy">
+                        <strong>Аналогия:</strong> Волшебное зеркало, которое показывает всё наоборот
+                    </div>
+                    <p><strong>Суть:</strong> Эта операция делает высказывание противоположным.</p>
+                    <p><strong>Обозначение:</strong> НЕ, ¬</p>
+                    
+                    <div class="interactive-example">
+                        <div class="input-group">
+                            <label>Высказывание А:</label>
+                            <input type="text" id="not-input" value="Я дома" placeholder="Введите высказывание">
+                            <button onclick="updateNotExample()">Обновить</button>
+                        </div>
+                        <div class="result" id="not-result">
+                            <span>НЕ(А): "Я НЕ дома"</span>
+                        </div>
+                    </div>
+
+                    <h3>Таблица истинности</h3>
+                    <div class="truth-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>A (Исходное)</th>
+                                    <th>НЕ А (Отрицание)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>0</td>
+                                    <td>1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="and-operation">
+                <h2>3. Операция «И» (Логическое умножение)</h2>
+                <div class="content">
+                    <div class="analogy">
+                        <strong>Аналогия:</strong> Чтобы купить телефон, нужны хорошие оценки И деньги
+                    </div>
+                    <p><strong>Суть:</strong> Сложное высказывание «А И Б» истинно <strong>ТОЛЬКО</strong> когда истинны <strong>ОБА</strong> высказывания.</p>
+                    <p><strong>Обозначение:</strong> И, ∧</p>
+
+                    <div class="interactive-example">
+                        <div class="input-group">
+                            <div class="inputs-row">
+                                <input type="text" id="and-a" value="Сегодня суббота" placeholder="Высказывание А">
+                                <input type="text" id="and-b" value="Я сделал уроки" placeholder="Высказывание Б">
+                            </div>
+                            <button onclick="updateAndExample()">Обновить</button>
+                        </div>
+                        <div class="result" id="and-result">
+                            <span>"Сегодня суббота И я сделал уроки"</span>
+                        </div>
+                    </div>
+
+                    <h3>Таблица истинности</h3>
+                    <div class="truth-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>A И B</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td class="true-cell">1</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="or-operation">
+                <h2>4. Операция «ИЛИ» (Логическое сложение)</h2>
+                <div class="content">
+                    <div class="analogy">
+                        <strong>Аналогия:</strong> В столовой дают сок ИЛИ компот (можно взять оба!)
+                    </div>
+                    <p><strong>Суть:</strong> Сложное высказывание «А ИЛИ Б» ложно <strong>ТОЛЬКО</strong> когда ложны <strong>ОБА</strong> высказывания.</p>
+                    <p><strong>Обозначение:</strong> ИЛИ, ∨</p>
+
+                    <div class="interactive-example">
+                        <div class="input-group">
+                            <div class="inputs-row">
+                                <input type="text" id="or-a" value="Дверь открыта" placeholder="Высказывание А">
+                                <input type="text" id="or-b" value="Окно открыто" placeholder="Высказывание Б">
+                            </div>
+                            <button onclick="updateOrExample()">Обновить</button>
+                        </div>
+                        <div class="result" id="or-result">
+                            <span>"Дверь открыта ИЛИ окно открыто"</span>
+                        </div>
+                    </div>
+
+                    <h3>Таблица истинности</h3>
+                    <div class="truth-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>A ИЛИ B</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td class="true-cell">1</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td class="true-cell">1</td>
+                                </tr>
+                                <tr>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td class="true-cell">1</td>
+                                </tr>
+                                <tr>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card" id="equivalence">
+                <h2>5. Эквивалентность (Равносильность)</h2>
+                <div class="content">
+                    <div class="analogy">
+                        <strong>Аналогия:</strong> Весы в равновесии - обе чаши одинаковы
+                    </div>
+                    <p><strong>Определение:</strong> Два высказывания <strong>эквивалентны</strong>, если они <strong>одинаковы</strong> (оба истинны или оба ложны).</p>
+                    <p><strong>Обозначение:</strong> ≡ или «тогда и только тогда»</p>
+
+                    <h3>Таблица истинности для А ≡ В</h3>
+                    <div class="truth-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>A</th>
+                                    <th>B</th>
+                                    <th>A ≡ B</th>
+                                    <th>Пояснение</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td class="true-cell">1</td>
+                                    <td>Оба ложны — одинаковы</td>
+                                </tr>
+                                <tr>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>Разные!</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>Разные!</td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td class="true-cell">1</td>
+                                    <td>Оба истинны — одинаковы</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <footer>
+        <a href="test.html" class="back-link">Перейти к заданиям →</a>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

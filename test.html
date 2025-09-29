@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задания - 7 класс</title>
+    <link rel="stylesheet" href="style-exercises.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🎯 Задания по логике</h1>
+            <p class="subtitle">Проверь свои знания! От простого к сложному</p>
+            <div class="progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-text" id="progress-text">0/30 выполнено</span>
+            </div>
+        </header>
+
+        <nav class="navigation">
+            <button class="nav-btn active" onclick="showLevel('basic')">Базовые (5)</button>
+            <button class="nav-btn" onclick="showLevel('intermediate')">Средние (10)</button>
+            <button class="nav-btn" onclick="showLevel('advanced')">Сложные (15)</button>
+        </nav>
+
+        <main class="exercises-content">
+            <div class="level-section active" id="basic-level">
+                <h2>Базовые задания (1-5)</h2>
+                
+                <div class="exercise-card" data-id="1">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 1</span>
+                        <span class="exercise-status" id="status-1"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p>Высказывание А: "Москва — столица России" (истина)<br>
+                        Высказывание Б: "2 + 2 = 5" (ложь)<br>
+                        <strong>Чему равно значение А И Б?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-1">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1 (истина)</option>
+                            <option value="0">0 (ложь)</option>
+                        </select>
+                        <button onclick="checkAnswer(1)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-1"></div>
+                </div>
+
+                <div class="exercise-card" data-id="2">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 2</span>
+                        <span class="exercise-status" id="status-2"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p>Высказывание А: "Земля вращается вокруг Солнца" (истина)<br>
+                        <strong>Чему равно значение НЕ(А)?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-2">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1 (истина)</option>
+                            <option value="0">0 (ложь)</option>
+                        </select>
+                        <button onclick="checkAnswer(2)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-2"></div>
+                </div>
+
+                <div class="exercise-card" data-id="3">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 3</span>
+                        <span class="exercise-status" id="status-3"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p>Высказывание А: "Снег белый" (истина)<br>
+                        Высказывание Б: "Вода мокрая" (истина)<br>
+                        <strong>Чему равно значение А ИЛИ Б?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-3">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1 (истина)</option>
+                            <option value="0">0 (ложь)</option>
+                        </select>
+                        <button onclick="checkAnswer(3)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-3"></div>
+                </div>
+
+                <div class="exercise-card" data-id="4">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 4</span>
+                        <span class="exercise-status" id="status-4"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p>Высказывание А: "Луна сделана из сыра" (ложь)<br>
+                        Высказывание Б: "Солнце горячее" (истина)<br>
+                        <strong>Чему равно значение А И Б?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-4">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1 (истина)</option>
+                            <option value="0">0 (ложь)</option>
+                        </select>
+                        <button onclick="checkAnswer(4)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-4"></div>
+                </div>
+
+                <div class="exercise-card" data-id="5">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 5</span>
+                        <span class="exercise-status" id="status-5"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p>Высказывание А: "Рыбы умеют летать" (ложь)<br>
+                        Высказывание Б: "Книги умеют говорить" (ложь)<br>
+                        <strong>Чему равно значение А ИЛИ Б?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-5">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1 (истина)</option>
+                            <option value="0">0 (ложь)</option>
+                        </select>
+                        <button onclick="checkAnswer(5)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-5"></div>
+                </div>
+            </div>
+
+            <div class="level-section" id="intermediate-level">
+                <h2>Средние задания (6-15)</h2>
+                
+                <div class="exercise-card" data-id="6">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 6</span>
+                        <span class="exercise-status" id="status-6"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p>Высказывание А: "5 > 3" (истина)<br>
+                        Высказывание Б: "2 = 3" (ложь)<br>
+                        <strong>Чему равно значение НЕ(А) И Б?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-6">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1 (истина)</option>
+                            <option value="0">0 (ложь)</option>
+                        </select>
+                        <button onclick="checkAnswer(6)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-6"></div>
+                </div>
+
+                <div class="exercise-card" data-id="7">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 7</span>
+                        <span class="exercise-status" id="status-7"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p>Высказывание А: "10 < 5" (ложь)<br>
+                        Высказывание Б: "8 = 8" (истина)<br>
+                        <strong>Чему равно значение А ИЛИ НЕ(Б)?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-7">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1 (истина)</option>
+                            <option value="0">0 (ложь)</option>
+                        </select>
+                        <button onclick="checkAnswer(7)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-7"></div>
+                </div>
+
+                <div class="exercise-card" data-id="8">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 8</span>
+                        <span class="exercise-status" id="status-8"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Какое значение будет у выражения: (1 И 0) ИЛИ (0 И 1)</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-8">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1 (истина)</option>
+                            <option value="0">0 (ложь)</option>
+                        </select>
+                        <button onclick="checkAnswer(8)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-8"></div>
+                </div>
+
+                <div class="exercise-card" data-id="9">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 9</span>
+                        <span class="exercise-status" id="status-9"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>При каких значениях А и В выражение А И В будет истинно?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-9">
+                            <option value="">Выберите ответ</option>
+                            <option value="A1B1">А=1, В=1</option>
+                            <option value="A1B0">А=1, В=0</option>
+                            <option value="A0B1">А=0, В=1</option>
+                            <option value="A0B0">А=0, В=0</option>
+                        </select>
+                        <button onclick="checkAnswer(9)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-9"></div>
+                </div>
+
+                <div class="exercise-card" data-id="10">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 10</span>
+                        <span class="exercise-status" id="status-10"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Выражение А ИЛИ В ложно когда:</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-10">
+                            <option value="">Выберите ответ</option>
+                            <option value="A0B0">А=0, В=0</option>
+                            <option value="A1B1">А=1, В=1</option>
+                            <option value="A1B0">А=1, В=0</option>
+                            <option value="A0B1">А=0, В=1</option>
+                        </select>
+                        <button onclick="checkAnswer(10)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-10"></div>
+                </div>
+
+                <div class="exercise-card" data-id="11">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 11</span>
+                        <span class="exercise-status" id="status-11"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Чему равно НЕ(НЕ(1))?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-11">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1</option>
+                            <option value="0">0</option>
+                        </select>
+                        <button onclick="checkAnswer(11)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-11"></div>
+                </div>
+
+                <div class="exercise-card" data-id="12">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 12</span>
+                        <span class="exercise-status" id="status-12"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p>Высказывание А: "Кошка - это животное" (истина)<br>
+                        Высказывание Б: "Стол - это растение" (ложь)<br>
+                        <strong>Чему равно НЕ(А И Б)?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-12">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1 (истина)</option>
+                            <option value="0">0 (ложь)</option>
+                        </select>
+                        <button onclick="checkAnswer(12)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-12"></div>
+                </div>
+
+                <div class="exercise-card" data-id="13">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 13</span>
+                        <span class="exercise-status" id="status-13"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Сколько строк будет в полной таблице истинности для трёх переменных (A, B, C)?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-13">
+                            <option value="">Выберите ответ</option>
+                            <option value="4">4</option>
+                            <option value="6">6</option>
+                            <option value="8">8</option>
+                            <option value="10">10</option>
+                        </select>
+                        <button onclick="checkAnswer(13)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-13"></div>
+                </div>
+
+                <div class="exercise-card" data-id="14">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 14</span>
+                        <span class="exercise-status" id="status-14"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Какая операция дает истину только когда оба операнда истинны?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-14">
+                            <option value="">Выберите ответ</option>
+                            <option value="AND">И (AND)</option>
+                            <option value="OR">ИЛИ (OR)</option>
+                            <option value="NOT">НЕ (NOT)</option>
+                            <option value="XOR">Исключающее ИЛИ (XOR)</option>
+                        </select>
+                        <button onclick="checkAnswer(14)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-14"></div>
+                </div>
+
+                <div class="exercise-card" data-id="15">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 15</span>
+                        <span class="exercise-status" id="status-15"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Выражение "НЕ(А ИЛИ В)" эквивалентно:</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-15">
+                            <option value="">Выберите ответ</option>
+                            <option value="notA_and_notB">НЕ(А) И НЕ(В)</option>
+                            <option value="notA_or_notB">НЕ(А) ИЛИ НЕ(В)</option>
+                            <option value="A_and_B">А И В</option>
+                            <option value="A_or_B">А ИЛИ В</option>
+                        </select>
+                        <button onclick="checkAnswer(15)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-15"></div>
+                </div>
+            </div>
+
+            <div class="level-section" id="advanced-level">
+                <h2>Сложные задания (16-21)</h2>
+                
+                <div class="exercise-card" data-id="16">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 16</span>
+                        <span class="exercise-status" id="status-16"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Постройте таблицу истинности для выражения: (А И В) ИЛИ (НЕ(А) И НЕ(В))</strong><br>
+                        Сколько раз это выражение будет истинно?</p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-16">
+                            <option value="">Выберите ответ</option>
+                            <option value="0">0 раз</option>
+                            <option value="2">2 раза</option>
+                            <option value="4">4 раза</option>
+                            <option value="1">1 раз</option>
+                        </select>
+                        <button onclick="checkAnswer(16)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-16"></div>
+                </div>
+
+                <div class="exercise-card" data-id="17">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 17</span>
+                        <span class="exercise-status" id="status-17"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Для каких значений A, B, C выражение (А ИЛИ В) И (НЕ(С)) будет истинно?</strong><br>
+                        Выберите все подходящие варианты:</p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-17">
+                            <option value="">Выберите ответ</option>
+                            <option value="A1B1C0">А=1, В=1, С=0</option>
+                            <option value="A1B0C0">А=1, В=0, С=0</option>
+                            <option value="A0B1C0">А=0, В=1, С=0</option>
+                            <option value="A1B1C1">А=1, В=1, С=1</option>
+                        </select>
+                        <button onclick="checkAnswer(17)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-17"></div>
+                </div>
+
+                <div class="exercise-card" data-id="18">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 18</span>
+                        <span class="exercise-status" id="status-18"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Упростите выражение: НЕ(А ИЛИ НЕ(В))</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-18">
+                            <option value="">Выберите ответ</option>
+                            <option value="notA_and_B">НЕ(А) И В</option>
+                            <option value="A_and_notB">А И НЕ(В)</option>
+                            <option value="notA_or_B">НЕ(А) ИЛИ В</option>
+                            <option value="A_or_B">А ИЛИ В</option>
+                        </select>
+                        <button onclick="checkAnswer(18)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-18"></div>
+                </div>
+
+                <div class="exercise-card" data-id="19">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 19</span>
+                        <span class="exercise-status" id="status-19"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Какое выражение описывает ситуацию: "Билет в кино бесплатный для детей до 6 лет ИЛИ для пенсионеров"?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-19">
+                            <option value="">Выберите ответ</option>
+                            <option value="child_or_pensioner">(возраст < 6) ИЛИ (пенсионер = да)</option>
+                            <option value="child_and_pensioner">(возраст < 6) И (пенсионер = да)</option>
+                            <option value="not_child_and_pensioner">НЕ(возраст < 6) И (пенсионер = да)</option>
+                        </select>
+                        <button onclick="checkAnswer(19)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-19"></div>
+                </div>
+
+                <div class="exercise-card" data-id="20">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 20</span>
+                        <span class="exercise-status" id="status-20"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Выражение А ≡ В истинно когда:</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-20">
+                            <option value="">Выберите ответ</option>
+                            <option value="both_same">А и В одинаковы</option>
+                            <option value="both_different">А и В разные</option>
+                            <option value="A_true">А истинно</option>
+                            <option value="B_true">В истинно</option>
+                        </select>
+                        <button onclick="checkAnswer(20)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-20"></div>
+                </div>
+
+                <div class="exercise-card" data-id="21">
+                    <div class="exercise-header">
+                        <span class="exercise-number">Задание 21</span>
+                        <span class="exercise-status" id="status-21"></span>
+                    </div>
+                    <div class="exercise-question">
+                        <p><strong>Чему равно (1 И 1) ИЛИ (0 И 0)?</strong></p>
+                    </div>
+                    <div class="exercise-answer">
+                        <select id="answer-21">
+                            <option value="">Выберите ответ</option>
+                            <option value="1">1</option>
+                            <option value="0">0</option>
+                        </select>
+                        <button onclick="checkAnswer(21)">Проверить</button>
+                    </div>
+                    <div class="exercise-feedback" id="feedback-21"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <a href="index.html" class="back-link">← Вернуться к теории</a>
+            <button class="reset-btn" onclick="resetProgress()">Сбросить прогресс</button>
+        </footer>
+    </div>
+
+    <script src="script-exercises.js"></script>
+</body>
+</html>
